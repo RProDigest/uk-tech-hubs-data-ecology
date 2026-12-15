@@ -11,7 +11,7 @@ This repository presents a geospatial and strategic analysis of **data ecology i
 
 ## 📁 Repository Contents
 
-### 📄 `Data Ecology in UK Tech Hubs.pdf`
+### 📄 `Data Ecology in UK Tech Hubs.pptx`
 A 12-slide professional presentation covering:
 - Geographic distribution of tech clusters in the UK  
 - Cluster deep dives: **London** vs **Manchester**  
@@ -23,7 +23,7 @@ A 12-slide professional presentation covering:
 A fully annotated R script for generating:
 - A static **UK tech hubs map** (`UK_Tech_Hubs_Map.png`)  
 - Interactive **cluster maps** for London and Manchester  
-- A **summary table** (input: `ManLon.xlsx`, output: `ManLon_Table.html`)
+- A **summary table** (input: `ManLon.xlsx`, output: `UK_Tech_Hubs_Table.html`)
 
 📌 Technologies used:
 - **Mapping**: `sf`, `rnaturalearth`, `ggplot2`, `mapview`, `leafpop`  
@@ -49,8 +49,8 @@ A fully annotated R script for generating:
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/RProDigest/DataEcology-text.git
-cd DataEcology-text
+git clone https://github.com/RProDigest/uk-tech-hubs-data-ecology.git
+cd uk-tech-hubs-data-ecology
 ```
 
 ### 2. Open RStudio
@@ -61,7 +61,7 @@ cd DataEcology-text
   - `UK_Tech_Hubs_Table.html`
 
 ### 3. Explore the Presentation
-- Open `Data Ecology in UK Tech Hubs.pdf` for a strategic overview.
+- Open `Data Ecology in UK Tech Hubs.pptx` for a strategic overview.
 
 ---
 
