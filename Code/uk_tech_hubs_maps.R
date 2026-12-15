@@ -1,9 +1,8 @@
 # ============================================================================
-# Script: UK MAPS.R
+# Script: Code/uk_tech_hubs_maps.R
 # Purpose: Create Maps for UK Tech Hubs
 # Author: Mubanga Nsofu
 # Course: UEL-DS-7001 Data Ecology
-# Student ID: R2012D11689258
 # License: CC BY-NC-SA 4.0
 # Institution: University of East London
 # Version: 1.0
@@ -28,8 +27,13 @@ pacman::p_load(tidyverse,
                ggrepel,
                leafpop,
                mapview,
-               htmlwidgets
+               htmlwidgets,
+               readxl,
+               reactablefmtr
 )
+
+# Run from the repository root (or from Code/): find the Data/ and Plots/ folders
+root <- if (dir.exists("Data")) "." else ".."
 
 # 2.0 LOAD UK MAP------------------------------
 
@@ -175,7 +179,7 @@ ggplot() +
   )
 # Save the plot
 
-ggsave("UK_Tech_Hubs_Map.png", width = 10, height = 8, dpi = 900)
+ggsave(file.path(root, "Plots", "UK_Tech_Hubs_Map.png"), width = 10, height = 8, dpi = 900)
 
 
 # 5.0 DEFINE TECH HUBS ------------------
@@ -267,9 +271,8 @@ mapview(
 
 
 # 6.0 CREATE TABLE
-library(reactablefmtr)
 
-tbl <-  readxl::read_excel("ManLon.xlsx")
+tbl <-  readxl::read_excel(file.path(root, "Data", "ManLon.xlsx"))
 
 glimpse(tbl)
 
@@ -280,6 +283,5 @@ tbl |>
   )-> tbl_widget
 # Save the table as an HTML file
 
-saveWidget(tbl_widget, "UK_Tech_Hubs_Table.html", selfcontained = TRUE)
+saveWidget(tbl_widget, file.path(root, "Plots", "UK_Tech_Hubs_Table.html"), selfcontained = TRUE)
 
-reactable::save_reactable(tbl, "UK_Tech_Hubs_Table.html")
